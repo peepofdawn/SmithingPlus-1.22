@@ -15,7 +15,6 @@ public static class RegenMeshPostfixPatch
         ref MeshRef ___workItemMeshRef,
         ref MeshRef ___recipeOutlineMeshRef,
         ref ICoreClientAPI ___api,
-        ref int ___texId,
         ItemStack workitemStack,
         byte[,,] voxels,
         bool[,,] recipeToOutlineVoxels
@@ -28,8 +27,7 @@ public static class RegenMeshPostfixPatch
         ___recipeOutlineMeshRef?.Dispose();
         ___workItemMeshRef = null;
         ___recipeOutlineMeshRef = null;
-        var workItemMeshData = ItemWorkItem.GenMesh(___api, workitemStack, voxels, out var texId);
-        ___texId = texId;
+        var workItemMeshData = ItemWorkItem.GenMesh(___api, workitemStack, voxels);
         var recipeOutlineMeshData = GenOutlineMesh(___api, recipeToOutlineVoxels, voxels);
         for (var i = 0; i < workItemMeshData.xyz.Length; i += 3)
             workItemMeshData.xyz[i + 1] += yOffset;
